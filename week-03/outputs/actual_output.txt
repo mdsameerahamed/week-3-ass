@@ -1,0 +1,40 @@
+WEEK 03 - SUPERVISED PREDICTION COMPARISON
+======================================================
+scikit-learn version: 1.8.0
+
+1. CLASSIFICATION - BUILT-IN WINE DATASET
+Features: 13 measured wine attributes; target: wine class (0, 1, or 2).
+Rows: 178 | Train: 133 | Held-out test: 45
+Logistic Regression: 5-fold training CV accuracy = 0.9775 (std=0.0184)
+KNN (k=5): 5-fold training CV accuracy = 0.9553 (std=0.0431)
+SVM (RBF): 5-fold training CV accuracy = 0.9926 (std=0.0148)
+Selected using training CV: SVM (RBF)
+Held-out test accuracy: 0.9778
+First 5 held-out predictions (actual -> predicted):
+  0 -> 0
+  1 -> 1
+  0 -> 0
+  0 -> 0
+  1 -> 1
+
+2. REGRESSION - SYNTHETIC NUMERIC DATA
+Feature: x (synthetic input value); target: y = 3 + 2x + 0.35x^2 + noise.
+Rows: 40 | Development train: 30 | Held-out test: 10
+Dummy mean baseline: training CV MAE=14.5511 | test MAE=15.2123 | test RMSE=17.8926 | test R2=-0.0012
+Linear Regression: training CV MAE=2.4264 | test MAE=2.6581 | test RMSE=3.2221 | test R2=0.9675
+Polynomial Regression (degree=2): training CV MAE=1.3174 | test MAE=0.8537 | test RMSE=1.2007 | test R2=0.9955
+Selected using training CV MAE: Polynomial Regression (degree=2)
+
+3. BASIC INPUT / BOUNDARY TESTS
+single value: PASS (predictions=[8.537])
+zero value: PASS (predictions=[2.851])
+negative value: PASS (predictions=[1.006])
+duplicate values: PASS (predictions=[8.537, 8.537])
+empty input: handled correctly (Input must contain at least one sample.)
+
+4. INTERPRETATION
+- Classification predicts a discrete wine category; regression predicts a continuous numeric value.
+- Scaling is kept inside each classification pipeline to avoid leaking validation information.
+- The wine dataset is a small teaching dataset; its scores do not guarantee real-world performance.
+- The regression data are synthetic and generated from a quadratic relationship plus random noise.
+- A lower training-CV error guides model selection; the held-out test result is reported separately.
